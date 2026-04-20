@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>006 Inside Node Type</title>
+  </head>
+  <body>
+    <!--
+      006insideNodeType.html/.js:
+      Pregunta: que muestra document.body.lastChild.nodeType?
+
+      Respuesta: muestra 1.
+
+      Razonamiento:
+      Este script esta escrito dentro del <body>. Cuando el navegador llega
+      a este <script>, todavia lo esta ejecutando como parte del contenido
+      del body. En ese momento, el ultimo hijo de document.body es el propio
+      elemento <script>.
+
+      Los nodos de tipo elemento tienen nodeType igual a 1.
+      Por eso document.body.lastChild.nodeType devuelve 1.
+    -->
+    <script>
+      // document.body.lastChild es el propio elemento <script>.
+      // Como <script> es un elemento, su nodeType es 1.
+      alert(document.body.lastChild.nodeType);
+    </script>
+  </body>
+</html>
